@@ -3,44 +3,33 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float moveSpeed = 5f; // movement speed in units per second
+    private Rigidbody2D rb;
+
     void Start()
     {
-        
+        rb = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
+        // Read movement input from arrow keys
+        float horizontal = 0f;
+        float vertical = 0f;
 
-        float horizontal = 0.0f;
         if (Keyboard.current.leftArrowKey.isPressed)
-        {
-            horizontal = -1.0f;
-        }
+            horizontal = -1f;
         else if (Keyboard.current.rightArrowKey.isPressed)
-        {
-            horizontal = 1.0f;
-        }
-        Debug.Log(horizontal);
+            horizontal = 1f;
 
-
-        float vertical = 0.0f;
         if (Keyboard.current.upArrowKey.isPressed)
-        {
-            vertical = 1.0f;
-        }
+            vertical = 1f;
         else if (Keyboard.current.downArrowKey.isPressed)
-        {
-            vertical = -1.0f;
-        }
-        Debug.Log(vertical);
+            vertical = -1f;
 
+        Vector2 direction = new Vector2(horizontal, vertical).normalized;
+        Vector2 newPosition = rb.position + direction * moveSpeed * Time.fixedDeltaTime;
 
-        Vector2 position = transform.position;
-        position.x = position.x + 0.1f * horizontal;
-        position.y = position.y + 0.1f * vertical;
-        transform.position = position;
-
+        rb.MovePosition(newPosition);
     }
 }
