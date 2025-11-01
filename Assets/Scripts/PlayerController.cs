@@ -6,9 +6,13 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f; // movement speed in units per second
     private Rigidbody2D rb;
 
+    public int maxHealth = 4;
+    public int health;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        health = maxHealth;
     }
 
     void FixedUpdate()
@@ -31,5 +35,25 @@ public class PlayerController : MonoBehaviour
         Vector2 newPosition = rb.position + direction * moveSpeed * Time.fixedDeltaTime;
 
         rb.MovePosition(newPosition);
+
+
+        // temp testing health change
+        if (Keyboard.current.aKey.wasPressedThisFrame)
+        {
+            changeHealth(-1);
+        } else if (Keyboard.current.dKey.wasPressedThisFrame)
+        {
+            changeHealth(1);
+        }
+
+
     }
+
+    void changeHealth(int amount)
+    {
+        health = Mathf.Clamp(health + amount, 0, maxHealth);
+        Debug.Log(health + "/" + maxHealth);
+
+    }
+
 }
