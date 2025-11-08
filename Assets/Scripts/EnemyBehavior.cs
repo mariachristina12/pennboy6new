@@ -7,14 +7,19 @@ public class EnemyBehavior : MonoBehaviour
     private float stopDistance = 0.1f;
     private float moveSpeed = 2.5f;
 
+    public int maxHealth = 4;
+    public int health;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         GameObject p = GameObject.FindWithTag("Player");
         if (p != null) {
             player = p.transform;
         }
+        health = maxHealth;
     }
 
     void FixedUpdate()
