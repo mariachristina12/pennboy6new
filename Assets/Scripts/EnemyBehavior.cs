@@ -14,6 +14,7 @@ public class EnemyBehavior : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         GameObject p = GameObject.FindWithTag("Player");
         if (p != null) {
             player = p.transform;

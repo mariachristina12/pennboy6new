@@ -9,10 +9,17 @@ public class PlayerController : MonoBehaviour
     public int maxHealth = 4;
     public int health;
 
+    public Health healthUI;
+    public PlaySoundOnSpace sound;
+
+    public GameObject gameOverText;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         health = maxHealth;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+
     }
 
     void FixedUpdate()
@@ -52,8 +59,33 @@ public class PlayerController : MonoBehaviour
     void changeHealth(int amount)
     {
         health = Mathf.Clamp(health + amount, 0, maxHealth);
-        Debug.Log(health + "/" + maxHealth);
+        healthUI.UpdateHearts(health);
 
     }
+
+    private float lastDamageTime;
+    public float damageCooldown = 1f;
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy") && Time.time - lastDamageTime > damageCooldown)
+        //if (collision.gameObject.CompareTag("Enemy"))
+            {
+                Debug.Log("hello");
+            sound.playSound();
+            changeHealth(-1);
+            lastDamageTime = Time.time;
+
+            if (health <= 0)
+            {
+                Debug.Log("Game Over!");
+                gameOverText.SetActive(true); // show the Game Over UI
+                this.enabled = false;
+            }
+        }
+    }
+
+
+
 
 }
