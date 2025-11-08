@@ -7,6 +7,11 @@ public class EnemyBehavior : MonoBehaviour
     private float stopDistance = 0.1f;
     private float moveSpeed = 2.5f;
 
+    // health mechanics
+    [SerializeField] private int maxHealth = 10;  // set in Inspector per prefab
+    private int currentHealth;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,6 +20,23 @@ public class EnemyBehavior : MonoBehaviour
         if (p != null) {
             player = p.transform;
         }
+        currentHealth = maxHealth;
+    }
+
+    // Call this when the enemy takes damage
+    public void TakeDamage(int amount)
+    {
+        currentHealth -= amount;
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        // Destroy the enemy object
+        Destroy(gameObject);
     }
 
     void FixedUpdate()

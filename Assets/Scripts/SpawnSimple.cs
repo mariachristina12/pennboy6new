@@ -12,6 +12,8 @@ public class SpawnSimple : MonoBehaviour
     public bool useWallsBounds = true;
     public BoundsInt manualCellBounds;
 
+    [SerializeField] public GameObject ratEnemyPrefab;
+
     void Start()
     {
         if (walls == null)
@@ -30,13 +32,6 @@ public class SpawnSimple : MonoBehaviour
         if (player == null)
         {
             Debug.LogError("SpawnSimple: No GameObject tagged 'Player' found!");
-            return;
-        }
-
-        GameObject enemy = GameObject.FindGameObjectWithTag("Enemy");
-        if (enemy == null)
-        {
-            Debug.LogError("SpawnSimple: No GameObject tagged 'Enemy' found!");
             return;
         }
 
@@ -72,14 +67,18 @@ public class SpawnSimple : MonoBehaviour
         // Choose bottom-right empty cell for player
         int playerCellIndex = empties.Count - 1;
         Vector3 playerTarget = delAndGetPosition(empties, null, playerCellIndex);
+
+        // Choose top-left empty cell for enemy
         Vector3 enemyTarget = delAndGetPosition(empties, playerCellIndex, 0);
 
         Debug.Log("Player target vector position:" + playerTarget);
         Debug.Log("Enemy target vector position:" + enemyTarget);
 
-        // Move player and enemy
+        // Move player
         player.transform.position = playerTarget;
-        enemy.transform.position = enemyTarget;
+
+        // Spawn enemy
+        Instantiate(ratEnemyPrefab, enemyTarget, Quaternion.identity);
     }
 
     static BoundsInt ToCellBounds(Tilemap map)
