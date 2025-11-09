@@ -48,7 +48,6 @@ public class PlayerController : MonoBehaviour
     {
         health = Mathf.Clamp(health + amount, 0, maxHealth);
         healthUI.UpdateHearts(health);
-
     }
 
     private float lastDamageTime;
@@ -68,7 +67,7 @@ public class PlayerController : MonoBehaviour
             {
                 Debug.Log("Game Over!");
                 gameOverText.SetActive(true); // show the Game Over UI
-                this.enabled = false;
+                this.enabled = false;         // disable player
             }
         }
     }
