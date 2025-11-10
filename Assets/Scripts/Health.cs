@@ -22,7 +22,6 @@ public class Health : MonoBehaviour
 
     public void UpdateHearts(int health)
     {
-        Debug.Log("health: " + health);
         Health1.SetActive(health >= 1);
         Health2.SetActive(health >= 2);
         Health3.SetActive(health >= 3);

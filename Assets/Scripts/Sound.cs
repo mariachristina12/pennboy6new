@@ -15,14 +15,6 @@ public class Sound : MonoBehaviour
         player.sound = this;
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            audioSource.Play();
-        }
-    }
-
     public void playSound()
     {
         audioSource.Play();

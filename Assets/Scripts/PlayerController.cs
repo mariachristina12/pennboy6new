@@ -14,12 +14,45 @@ public class PlayerController : MonoBehaviour
 
     public GameObject gameOverText;
 
+    public Knife knife;
+    private bool facingRight = true;
+
+    public float knifeOffsetX = 0.03f; // distance from player center
+
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         health = maxHealth;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        knife.gameObject.SetActive(false);
+    }
+
+    private void Update()
+    {
+        float moveX = Input.GetAxisRaw("Horizontal");
+        rb.linearVelocity = new Vector2(moveX * moveSpeed, rb.linearVelocity.y);
+        // flip facing direction
+        if (moveX > 0) facingRight = true;
+        else if (moveX < 0) facingRight = false;
+
+        // flip player normally
+        GetComponent<SpriteRenderer>().flipX = facingRight;
+
+        // flip knife sprite based on facing
+        knife.GetComponent<SpriteRenderer>().flipX = !facingRight;
+
+        // adjust knife position offset
+        Vector3 knifePos = knife.transform.localPosition;
+        knifePos.x = facingRight ? Mathf.Abs(knifeOffsetX) : -Mathf.Abs(knifeOffsetX);
+        knife.transform.localPosition = knifePos;
+
+        // trigger attack
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            knife.gameObject.SetActive(true);
+            knife.StartAttack(facingRight);
+        }
     }
 
     void FixedUpdate()
@@ -58,14 +91,12 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy") && Time.time - lastDamageTime > damageCooldown)
         //if (collision.gameObject.CompareTag("Enemy"))
         {
-            Debug.Log("hello");
             sound.playSound();
             changeHealth(-1);
             lastDamageTime = Time.time;
 
             if (health <= 0)
             {
-                Debug.Log("Game Over!");
                 gameOverText.SetActive(true); // show the Game Over UI
                 this.enabled = false;         // disable player
             }

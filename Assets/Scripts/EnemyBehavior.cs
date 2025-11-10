@@ -15,9 +15,13 @@ public class EnemyBehavior : MonoBehaviour
     private List<Vector3Int> currentPath = new List<Vector3Int>();
 
     // health mechanics
-    [SerializeField] private int maxHealth = 10;  // set in Inspector per prefab
+    [SerializeField] private int maxHealth = 4;  // set in Inspector per prefab
     private int currentHealth;
-    
+
+    private bool isKnockedBack = false;
+    private float knockbackTimer = 0f;
+    private float knockbackDuration = 0.3f; // tweak as needed
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -36,13 +40,25 @@ public class EnemyBehavior : MonoBehaviour
     }
 
     // Call this when taking damage
-    public void TakeDamage(int amount)
+    public void TakeDamage(int amount, Vector2 knockback)
     {
+        Debug.Log("enemy hurt: " + currentHealth);
         currentHealth -= amount;
         if (currentHealth <= 0)
         {
+            Debug.Log("enemy dead");
             Die();
         }
+
+        // Apply knockback
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.linearVelocity = knockback;
+            isKnockedBack = true;
+            knockbackTimer = knockbackDuration;
+        }
+
     }
 
     private void Die()
@@ -61,6 +77,20 @@ public class EnemyBehavior : MonoBehaviour
             // fallback
             return;
         }
+
+        if (isKnockedBack)
+        {
+            knockbackTimer -= Time.deltaTime;
+            if (knockbackTimer <= 0f)
+            {
+                isKnockedBack = false;
+            }
+            else
+            {
+                return; // skip normal movement while in knockback
+            }
+        }
+
 
         // convert to grid
         Vector3Int enemyCell = walls.WorldToCell(rb.position);
