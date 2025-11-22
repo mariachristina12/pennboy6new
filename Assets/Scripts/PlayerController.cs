@@ -39,13 +39,11 @@ public class PlayerController : MonoBehaviour
         // flip player normally
         GetComponent<SpriteRenderer>().flipX = facingRight;
 
-        // flip knife sprite based on facing
-        knife.GetComponent<SpriteRenderer>().flipX = !facingRight;
-
-        // adjust knife position offset
+        // Update knife position based on facing direction
         Vector3 knifePos = knife.transform.localPosition;
-        knifePos.x = facingRight ? Mathf.Abs(knifeOffsetX) : -Mathf.Abs(knifeOffsetX);
+        knifePos.x = facingRight ? knifeOffsetX : -knifeOffsetX;
         knife.transform.localPosition = knifePos;
+
 
         // trigger attack
         if (Input.GetKeyDown(KeyCode.Space))
@@ -88,7 +86,8 @@ public class PlayerController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Enemy") && Time.time - lastDamageTime > damageCooldown)
+        if (collision.gameObject.CompareTag("Enemy") && collision.otherCollider.gameObject != knife.gameObject
+            && Time.time - lastDamageTime > damageCooldown)
         //if (collision.gameObject.CompareTag("Enemy"))
         {
             sound.playSound();

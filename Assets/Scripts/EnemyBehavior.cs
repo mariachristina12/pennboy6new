@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections.Generic;
+using TMPro;
 
 public class EnemyBehavior : MonoBehaviour
 {
@@ -22,6 +23,7 @@ public class EnemyBehavior : MonoBehaviour
     private float knockbackTimer = 0f;
     private float knockbackDuration = 0.3f; // tweak as needed
 
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -37,6 +39,7 @@ public class EnemyBehavior : MonoBehaviour
             walls = w.GetComponent<Tilemap>();
         }
         currentHealth = maxHealth;
+
     }
 
     // Call this when taking damage
@@ -61,10 +64,16 @@ public class EnemyBehavior : MonoBehaviour
 
     }
 
+    public int getHealth()
+    {
+        return currentHealth;
+    }
+
     private void Die()
     {
         // Destroy the enemy object
         Destroy(gameObject);
+
     }
 
     void Update()

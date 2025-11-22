@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Enemy
   - Walls
+  - youWin
   layers:
   - Default
   - TransparentFX

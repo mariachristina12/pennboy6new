@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class Knife : MonoBehaviour
 {
@@ -16,26 +18,47 @@ public class Knife : MonoBehaviour
     private Collider2D col;
     private SpriteRenderer sr;
 
+    private Vector3 originalColPos;
+
+    private HashSet<EnemyBehavior> hitEnemies;  // track enemies hit in this swing
+
+    public Sound sound;
+
+    public GameObject youWinText;
+
+
     void Awake()
     {
         col = GetComponent<Collider2D>();
-        if (col) col.enabled = false;
+        if (col)
+        {
+            col.enabled = false;
+            originalColPos = col.transform.localPosition;
+        }
 
         sr = GetComponent<SpriteRenderer>();
         if (sr) sr.enabled = false;
     }
-
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (isAttacking && collision.CompareTag("Enemy"))
         {
             EnemyBehavior enemy = collision.GetComponent<EnemyBehavior>();
-            if (enemy != null)
+            if (enemy != null && !hitEnemies.Contains(enemy))
             {
-                float knockbackStrength = 10f; // increase if needed
+                hitEnemies.Add(enemy);
+                float knockbackStrength = 4f;
                 Vector2 knockback = new Vector2(facingRight ? knockbackStrength : -knockbackStrength, 0f);
+
+                if (enemy.getHealth() == 1)
+                {
+                    youWinText.SetActive(true);
+                }
+
                 enemy.TakeDamage(damage, knockback);
+                sound.playSound();
+
 
 
             }
@@ -47,6 +70,20 @@ public class Knife : MonoBehaviour
         if (isAttacking) return;
 
         facingRight = faceRight;
+
+        // Move sprite to the correct side
+        Vector3 spritePos = transform.localPosition;
+        spritePos.x = facingRight ? Mathf.Abs(spritePos.x) : -Mathf.Abs(spritePos.x);
+        transform.localPosition = spritePos;
+
+        // Mirror the knife transform for left/right swings
+        Vector3 scale = transform.localScale;
+        scale.x = facingRight ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
+        transform.localScale = scale;
+
+    
+
+
         StartCoroutine(Swing());
     }
 
@@ -56,16 +93,24 @@ public class Knife : MonoBehaviour
 
         float elapsed = 0f;
 
+        hitEnemies = new HashSet<EnemyBehavior>(); // reset at start of swing
+
+
 
         if (facingRight)
-        { 
+        {
             startRot = Quaternion.Euler(0, 0, 0);
-            endRot = Quaternion.Euler(0, 0, 0 - swingAngle);
-        } else {
-            startRot = Quaternion.Euler(0, 0, 90f - swingAngle);
-            endRot = Quaternion.Euler(0, 0, 180f - swingAngle);
+            endRot = Quaternion.Euler(0, 0, -swingAngle);
         }
-       
+        else
+        {
+            startRot = Quaternion.Euler(0, 0, 0);
+            endRot = Quaternion.Euler(0, 0, swingAngle);
+        }
+
+
+
+
         transform.localRotation = startRot;
 
         // enable collider & sprite during swing
