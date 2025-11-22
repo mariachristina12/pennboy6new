@@ -51,7 +51,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741826
+      m_AllTileFlags: 2
   - first: {x: 0, y: -1, z: 0}
     second:
       serializedVersion: 2
@@ -72,7 +72,7 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: -6056380807486736462, guid: fe667b61904a59b4aa3dbbc510152186, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 2334849734660385003, guid: dc1b04a4355987141a4e591f47d6f4f8, type: 3}
+    m_Data: {fileID: -6108889420429456849, guid: fe667b61904a59b4aa3dbbc510152186, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 2
     m_Data:
